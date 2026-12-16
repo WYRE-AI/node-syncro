@@ -25,6 +25,14 @@ describe('insertReleaseNotes', () => {
     expect(result).toBe(`${notes}\n\n${existing}\n`);
   });
 
+  it('does not insert notes again when the release heading is already first', () => {
+    const existing = '## [1.0.0](link) (2026-01-01)\n\n* first release';
+    const notes = '## [1.0.0](link) (2026-01-01)\n\n* first release';
+    const result = insertReleaseNotes(notes, existing);
+
+    expect(result).toBe(`${existing}\n`);
+  });
+
   it('inserts notes between the header scaffold and the first versioned entry (node-rootly shape: no Unreleased section)', () => {
     const existing =
       '# Changelog\n\n' +

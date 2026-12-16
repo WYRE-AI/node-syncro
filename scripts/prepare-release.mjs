@@ -27,6 +27,7 @@
 import semanticRelease from "semantic-release";
 import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function insertReleaseNotes(notes, existing) {
@@ -47,8 +48,12 @@ export function insertReleaseNotes(notes, existing) {
   // leaving it above (caught by a real test against this exact file, not
   // by re-reading the regex: case2's "Unreleased precedes new entry"
   // assertion failed with the unqualified version first written).
-  const headingRe = /^(## \[\d|# \d+\.\d+\.\d+ )/m;
+  const headingRe = /^(## \[[0-9]+\.[0-9]+\.[0-9]+|# [0-9]+\.[0-9]+\.[0-9]+ )/m;
   const match = headingRe.exec(existing);
+  const releaseHeading = notes.match(headingRe)?.[0];
+  if (releaseHeading && match?.[0] === releaseHeading) {
+    return `${existing.trimEnd()}\n`;
+  }
   if (!match) {
     // No release heading anywhere -- header-only scaffold with no releases
     // yet, or an unrecognized shape. Append after whatever's there rather
@@ -106,6 +111,6 @@ async function main() {
 // main() at all. fileURLToPath decodes it back to a real path first.
 // (CodeRabbit catch, fleet-wide changelogTitle sweep -- caught on CI's own
 // checkout path shape being safe today, not on this ever having failed.)
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await main();
 }
