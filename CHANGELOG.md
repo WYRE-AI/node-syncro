@@ -35,6 +35,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `api_key` URL query parameter, preventing the key from leaking into server
   and proxy access logs.
 
+## [1.1.2](https://github.com/WYRE-AI/node-syncro/compare/v1.1.1...v1.1.2) (2026-10-13)
+
+
+### Bug Fixes
+
+* **dependabot:** ungroup msw/vitest majors from auto-merged dev-dependencies ([#92](https://github.com/WYRE-AI/node-syncro/issues/92)) ([b736cb2](https://github.com/WYRE-AI/node-syncro/commit/b736cb2642dfd2e11a29faf337bfb34c9895c369))
+
+
 ## [1.1.1](https://github.com/WYRE-AI/node-syncro/compare/v1.1.0...v1.1.1) (2026-09-15)
 
 
