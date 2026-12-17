@@ -1,3 +1,11 @@
+## [1.1.3](https://github.com/WYRE-AI/node-syncro/compare/v1.1.2...v1.1.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** bump vite to a patched version (CVE-2026-140097) ([#113](https://github.com/WYRE-AI/node-syncro/issues/113)) ([a32d77c](https://github.com/WYRE-AI/node-syncro/commit/a32d77c7c08ff6023fd45881b4c812c959e91171))
+
+
 ## [1.1.2](https://github.com/WYRE-AI/node-syncro/compare/v1.1.1...v1.1.2) (2026-10-13)
 
 
